@@ -1,7 +1,7 @@
 '''Please note that this feature is currently not implemented; I am writing this article so that I know exactly what I want to implement before actually implementing it.'''
 You can control the JFractalizer via the command line by giving it arguments. The simplest possibility is to open a file without the File-Open menu item, but you can also use this to batch-render entire sets of save files in one run.
 ==General structure==
-'''EDIT''': I just noticed that the MediaWiki format doesn't work as it should (<nowiki>''inputFileName</nowiki> should be ''in italics'')... weird.
+'''EDIT''': I just noticed that the MediaWiki format doesn't work as it should (<nowiki>''inputFileName''</nowiki> should be ''in italics'')... weird.
  java -jar jfractalizer.jar [''inputFileName''|''fractalProviderCanonicalName'':''colorPaletteCanonicalName''{:''fractalProviderParams''{:''colorPaletteParams''}}] {[renderImage ''outputFileName''|renderMovie {-zoomFactor ''zoomFactor''} {-fixedLength ''framesCount''} ''outputFileName'']}
 where [a|b|...] stands for "any one of a, b, ..." and {...} means "... is optional".
 ===Explanation===
