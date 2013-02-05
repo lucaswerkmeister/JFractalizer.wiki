@@ -30,11 +30,11 @@ You can control the JFractalizer via the command line by giving it arguments. Th
 * <code>--output</code> controls the output of the JFractalizer. It accepts the following options:
 ** <code>file</code> specifies the output file. In the case of rendering a film, all frames are concatenated into this file.
 ** <code>files</code> specifies the output files with a filename where $ will be replaced by the number of the image. In the case of rendering a single image, that number will be 0.
-** <code>stdout</code> specifies that everything is to be written to stdout. This will usually be used to pipe the input into an encoding program, in combination with the <code>format=raw</code> option. As when writing to a file, frames of a file are concatenated.
+** <code>stdout</code> specifies that everything is to be written to stdout. This will usually be used to pipe the output into an encoding program, in combination with the <code>format=raw</code> option. As when writing to a file, frames of a file are concatenated.
 ** It is possible to specify several of these options, in which case the output will be duplicated into the multiple destinations.
 
 ==Example Command Lines==
- jfractalizer --ui show-gui=false --input file=mahMovie.fractXml --film fps=30 format=raw-RGBA zoom=5% --output stdout | h264.exe
+ jfractalizer --ui show-gui=false --input file=mahMovie.fractXml --film fps=30 format=raw-RGBA zoom=5% --output stdout | h264 ...
 A command line similar to this might be used to render a movie from the command line.
  jfractalizer --input fractal=de.lucaswerkmeister.code.jfractalizer.defaultPlugin.cif.MandelbrotProvider palette=de.lucaswerkmeister.code.jfractalizer.defaultPlugin.palettes.NodePalette --fractArgs minImag=-1 maxImag=1 minReal=-1 maxReal=1 width=100 height=100 supersampling=10 depth=1000 --paletteArgs #000000-#0000FF:15 #0000FF-#FF00FF:5 #FF00FF-FF0000:5 #FF00FF-FF0000:15 --image format=JPG --output file=thumb.jpg
 This command line constructs the fractal and color palette dynamically and renders them into an image.
