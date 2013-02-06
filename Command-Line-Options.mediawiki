@@ -10,6 +10,7 @@ You can control the JFractalizer via the command line by giving it arguments. Th
 ** <code>show-gui</code> is a boolean value (<code>true</code>/<code>false</code>) and determines whether or not a Graphical User Interface is shown.
 * <code>--input</code> controls the input to the JFractalizer. It accepts the following options:
 ** <code>file</code> specifies the fractXml file to read.
+** <code>stdin</code> specifies that a fractXml stream shall be read from stdin.
 ** <code>fractal</code> specifies the fully qualified name of the [[FractalProvider|Fractal Provider]] that should be used.
 ** <code>palette</code> specifies the fully qualified name of the [[ColorPalette|Color Palette]] that should be used.
 ** Note that it is possible to combine all three of these options; in this case, the <code>fractal</code> and <code>palette</code> options override the ones in the file. This is useful if you only want to load a color palette from a file and specify the fractal explicitly, or vice versa.
