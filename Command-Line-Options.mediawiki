@@ -14,7 +14,7 @@ You can control the JFractalizer via the command line by giving it arguments. Th
 ** <code>fractal</code> specifies the fully qualified name of the [[FractalProvider|Fractal Provider]] that should be used.
 ** <code>palette</code> specifies the fully qualified name of the [[ColorPalette|Color Palette]] that should be used.
 ** Note that it is possible to combine all three of these options; in this case, the <code>fractal</code> and <code>palette</code> options override the ones in the file. This is useful if you only want to load a color palette from a file and specify the fractal explicitly, or vice versa.
-* <code>--fractArgs</code> gives arguments to the fractal. The accepted options depends on the Fractal Provider used.
+* <code>--fractArgs</code> gives arguments to the fractal. The accepted options depend on the Fractal Provider used.
 * <code>--paletteArgs</code> gives arguments to the color palette. The accepted options depend on the Color Palette used.
 * <code>--film</code> controls the rendering of a film. It accepts the following options:
 ** <code>fps</code> specifies the framerate of the film.
