@@ -22,7 +22,7 @@ You can control the JFractalizer via the command line by giving it arguments. Th
 ** <code>zoom</code>, in %, specifies the zoom factor per frame of the film.
 ** Note that if two of these parameters are specified, then the third one is determined so that the film zooms out to the beginning of the fractal; if all three parameters are specified, the film may end earlier, or too late. (The <code>length</code> option will usually be left out.)
 ** <code>format</code> specifies the output format of each frame. It can be one of the following:
-*** <code>raw-WXYZ</code>, where WXYZ is be replaced with the sequence of R, G, B, and A that you need (e. g. <code>raw-RGB</code> or <code>raw-AGBR</code>)
+*** <code>raw-CODE</code>, where CODE represents the color model that you need (for example, <code>raw-RGB</code> for RGB or <code>raw-YCbCr</code> for YCbCr). Supported color models are RGB, YCbCr; if you need another, just tell me (or implement it yourself; if it's in Java, it can be added easily).
 *** <code>PNG</code> specifies a PNG image.
 *** <code>JPG</code> specifies a JPG image.
 ** <code>frames</code> controls which frames should be rendered and which should be skipped, which is useful if you want to distribute the film calculation across many machines. The syntax is: <code>n%m</code>, which means that nth frame in each block of m frames will be rendered (frame f will be rendered iff <code>f % m = n</code>).
