@@ -7,7 +7,7 @@ You can control the JFractalizer via the command line by giving it arguments. Th
 ==Realms and Options==
 <!--EDIT: And yet again, GitHub's MediaWiki rendering fails magnificently by completely derping up the tree structure.  To clarify: <code>--image</code> and <code>--output</code>, although being rendered on level 2, are realms, not options to the <code>--film</code> realm.-->
 * <code>--ui</code> controls the user interface. It accepts the following options:
-** <code>show-gui</code> is a boolean value (<code>true</code>/<code>false</code>) and determines whether or not a Graphical User Interface is shown.
+** <code>no-gui</code> specifies that no Graphical User Interface should be shown.
 * <code>--input</code> controls the input to the JFractalizer. It accepts the following options:
 ** <code>file</code> specifies the fractXml file to read.
 ** <code>stdin</code> specifies that a fractXml stream shall be read from stdin.
