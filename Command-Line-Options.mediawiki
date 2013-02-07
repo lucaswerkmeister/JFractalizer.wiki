@@ -30,7 +30,7 @@ You can control the JFractalizer via the command line by giving it arguments. Th
 ** <code>format</code> just as in <code>--film</code>; see above.
 * <code>--output</code> controls the output of the JFractalizer. It accepts the following options:
 ** <code>file</code> specifies the output file. In the case of rendering a film, all frames are concatenated into this file.
-** <code>files</code> specifies the output files with a filename where $ will be replaced by the number of the image. In the case of rendering a single image, that number will be 0.
+** <code>files</code> specifies the output files with a filename where <code>?</code> will be replaced by the number of the image. In the case of rendering a single image, that number will be 0.
 ** <code>stdout</code> specifies that everything is to be written to stdout. This will usually be used to pipe the output into an encoding program, in combination with the <code>format=raw</code> option. As when writing to a file, frames of a file are concatenated.
 ** It is possible to specify several of these options, in which case the output will be duplicated into the multiple destinations.
 
