@@ -21,18 +21,17 @@ You can control the JFractalizer via the command line by giving it arguments. Th
 ** <code>length</code>, in seconds, specifies the length of the film.
 ** <code>zoom</code>, in %, specifies the zoom factor per frame of the film.
 ** Note that if two of these parameters are specified, then the third one is determined so that the film zooms out to the beginning of the fractal; if all three parameters are specified, the film may end earlier, or too late. (The <code>length</code> option will usually be left out.)
-** <code>format</code> specifies the output format of each frame. It can be one of the following:
+** <code>frames</code> controls which frames should be rendered and which should be skipped, which is useful if you want to distribute the film calculation across many machines. The syntax is: <code>n%m</code>, which means that nth frame in each block of m frames will be rendered (frame f will be rendered iff <code>f % m = n</code>).
+* <code>--image</code> controls the rendering of an image. It currently accepts no options.
+* <code>--output</code> controls the output of the JFractalizer. It accepts the following options:
+** <code>format</code> specifies the output format of each frame and each output in this realm. It can be one of the following:
 *** <code>raw-CODE</code>, where CODE represents the color model that you need (for example, <code>raw-RGB</code> for RGB or <code>raw-YCbCr</code> for YCbCr). Supported color models are RGB, YCbCr; if you need another, just tell me (or implement it yourself; if it's in Java, it can be added easily).
 *** <code>PNG</code> specifies a PNG image.
 *** <code>JPG</code> specifies a JPG image.
-** <code>frames</code> controls which frames should be rendered and which should be skipped, which is useful if you want to distribute the film calculation across many machines. The syntax is: <code>n%m</code>, which means that nth frame in each block of m frames will be rendered (frame f will be rendered iff <code>f % m = n</code>).
-* <code>--image</code> controls the rendering of an image. It accepts the following options:
-** <code>format</code> just as in <code>--film</code>; see above.
-* <code>--output</code> controls the output of the JFractalizer. It accepts the following options:
 ** <code>file</code> specifies the output file. In the case of rendering a film, all frames are concatenated into this file.
 ** <code>files</code> specifies the output files with a filename where <code>?</code> will be replaced by the number of the image. In the case of rendering a single image, that number will be 0.
 ** <code>stdout</code> specifies that everything is to be written to stdout. This will usually be used to pipe the output into an encoding program, in combination with the <code>format=raw</code> option. As when writing to a file, frames of a file are concatenated.
-** It is possible to specify several of these options, in which case the output will be duplicated into the multiple destinations.
+** It is possible to specify several of these options, in which case the output will be duplicated into the multiple destinations. If you want to send different formats to different outputs, split the output realm (<code>--output format=png files=watch?.png --output format=raw-YCbCr stdout</code).
 
 ==Example Command Lines==
  jfractalizer --ui show-gui=false --input file=mahMovie.fractXml --film fps=30 format=raw-RGBA zoom=5% --output stdout | h264 ...
