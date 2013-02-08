@@ -33,7 +33,7 @@ Below follow the descriptions of the FractalProvider methods:
 * `initContextMenu(PopupMenu popupMenu)` This allows you to add entries to the context menu of your canvas.
 * `zoom(int x, int y, double factor)` The JFractalizer adds a "zoom" menu to your canvas' context menu. If the user clicked "zoom", this method is called. You are asked to zoom in on the point `(x|y)` by the specified factor, which is interpreted as "width of new area" / "width of old area" -- thus, a value of 1 just asks you to center the image on the given point, a value less than 1 means that you should zoom in, and a value greater than 1 means that you should zoom out.
 * `onProviderChange(Object... args)` Any Fractal Provider can request a Provider Change (`Core.changeProvider(Class<? extends FractalProvider> newProviderClass, Object... args)`), and the arguments that it specified are passed on to you, the new provider. How you handle them is your business.
-* `handleCommandLineOption(String option)` When the JFractalizer is started from the command line, it is possible to specify arguments that will be passed to the Fractal (you). They are handed to you, one by one, through this method. Handle them as you like.
+* `handleCommandLineOption(String option)` When the JFractalizer is started from the command line, it is possible to specify arguments that will be passed to the fractal (you). They are handed to you, one by one, through this method. Handle them as you like.
 * `awaitCalculation()` Blocks until calculation is finished.
 * `addCalculationFinishedListener(ActionListener listener)` The specified ActionListener is to be notified when calculation finishes. This code template achieves this through a new thread:
 ```
@@ -54,3 +54,16 @@ You can also call methods of [Core](https://github.com/lucaswerkmeister/JFractal
 * `setStatus(String message)` Sets the text of the JFractalizer's status bar, using the Color black.
 * `setStatus(String message, Color color)` Sets the text of the JFractalizer's status bar, and sets its color.
 * `changeProvider(Class<? extends FractalProvider> newProviderClass, Object... args)` Changes the fractal provider. Via the `args` parameter, you can provide parameters to the new provider.
+
+##Adding a Color Palette
+Override the class [ColorPalette](https://github.com/lucaswerkmeister/JFractalizer/blob/master/JFractalizer%20-%20Core/src/de/lucaswerkmeister/jfractalizer/ColorPalette.java "de.lucaswerkmeister.jfractalizer.ColorPalette") to add a new type of color palette.
+
+###ColorPalette methods
+Below follow the descriptions of the ColorPalette methods:
+
+* `getColor(int passes)` This is the main purpose of a color palette: Mapping a numerical value (typically through a modulus) to a color. **Important:** This method may be called from multiple (calculating) threads at the same time; no external synchronization is performed. The preferred *modus operandi* is that this method just accesses a fast storage (see below), which should be thread-safe.
+* `saveFractXml(TransformerHandler handler)` Save your current state to a (SAX) XML stream. The methods you are most likely to need are `handler.startElement(...)`, `handler.characters(...)` and `handler.endElement(...)`, in this order.
+* `getFractXmlLoader()` This method returns a [FractXmlLoader](https://github.com/lucaswerkmeister/JFractalizer/blob/master/JFractalizer%20-%20Core/src/de/lucaswerkmeister/jfractalizer/FractXmlLoader.java "de.lucaswerkmeister.jfractazer.FractXmlLoader"), which will read a (SAX) XML stream and construct an instance of your palette class accordingly.
+* `makeFastStorage()` Pre-calculate all colors and store them in a way where you can random-access them quickly. It is strongly advised that you do this.
+* `initMenu(Menu menu, FractalProvider provider, Frame owner)` This allows you to add entries to the JFractalizer's "Color Palette" menu on the menu bar. The `owner` parameter can be given to dialogs, if you want to open any.
+* `handleCommandLineOption(String option)` When the JFractalizer is started from the command line, it is possible to specify arguments that will be passed to the palette (you). They are handed to you, one by one, through this method. Handle them as you like.
