@@ -33,7 +33,7 @@ Below follow the descriptions of the FractalProvider methods:
 * `initContextMenu(PopupMenu popupMenu)` This allows you to add entries to the context menu of your canvas.
 * `zoom(int x, int y, double factor)` The JFractalizer adds a "zoom" menu to your canvas' context menu. If the user clicked "zoom", this method is called. You are asked to zoom in on the point `(x|y)` by the specified factor, which is interpreted as "width of new area" / "width of old area" -- thus, a value of 1 just asks you to center the image on the given point, a value less than 1 means that you should zoom in, and a value greater than 1 means that you should zoom out.
 * `onProviderChange(Object... args)` Any Fractal Provider can request a Provider Change (`Core.changeProvider(Class<? extends FractalProvider> newProviderClass, Object... args)`), and the arguments that it specified are passed on to you, the new provider. How you handle them is your business.
-* `handleCommandLineOption(String option)`
+* `handleCommandLineOption(String option)` When the JFractalizer is started from the command line, it is possible to specify arguments that will be passed to the Fractal (you). They are handed to you, one by one, through this method. Handle them as you like.
 * `awaitCalculation()` Blocks until calculation is finished.
 * `addCalculationFinishedListener(ActionListener listener)` The specified ActionListener is to be notified when calculation finishes. This code template achieves this through a new thread:
 ```
