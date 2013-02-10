@@ -67,3 +67,8 @@ Below follow the descriptions of the ColorPalette methods:
 * `makeFastStorage()` Pre-calculate all colors and store them in a way where you can random-access them quickly. It is strongly advised that you do this.
 * `initMenu(Menu menu, FractalProvider provider, Frame owner)` This allows you to add entries to the JFractalizer's "Color Palette" menu on the menu bar. The `owner` parameter can be given to dialogs, if you want to open any.
 * `handleCommandLineOption(String option)` When the JFractalizer is started from the command line, it is possible to specify arguments that will be passed to the palette (you). They are handed to you, one by one, through this method. Handle them as you like.
+
+###Interaction with the JFractalizer
+You can also call methods of [Core](https://github.com/lucaswerkmeister/JFractalizer/blob/master/JFractalizer%20-%20Core/src/de/lucaswerkmeister/jfractalizer/Core.java "de.lucaswerkmeister.jfractalizer.Core"). The following is useful to ColorPalette authors:
+
+*`getGlobalColorChooser()` The JFractalizer maintains a global [JColorChooser](http://docs.oracle.com/javase/7/docs/api/javax/swing/JColorChooser.html "javax.swing.JColorChooser") and it is recommended that all ColorPalettes use this whenever the user has to select a color, so that the list of recently used colors is maintained.
