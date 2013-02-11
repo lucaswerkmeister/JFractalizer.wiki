@@ -18,10 +18,7 @@ You can control the JFractalizer via the command line by giving it arguments. Th
 * <code>--fractArgs</code> gives arguments to the fractal. The accepted options depend on the Fractal Provider used.
 * <code>--paletteArgs</code> gives arguments to the color palette. The accepted options depend on the Color Palette used.
 * <code>--film</code> controls the rendering of a film. It accepts the following options:
-** <code>fps</code> specifies the framerate of the film.
-** <code>length</code>, in seconds, specifies the length of the film.
 ** <code>zoom</code>, in %, specifies the zoom factor per frame of the film.
-** Note that if two of these parameters are specified, then the third one is determined so that the film zooms out to the beginning of the fractal; if all three parameters are specified, the film may end earlier, or too late. (The <code>length</code> option will usually be left out.)
 ** <code>frames</code> controls which frames should be rendered and which should be skipped, which is useful if you want to distribute the film calculation across many machines. The syntax is: <code>n%m</code>, which means that nth frame in each block of m frames will be rendered (frame f will be rendered iff <code>f % m = n</code>).
 * <code>--image</code> controls the rendering of an image. It currently accepts no options.
 * <code>--output</code> controls the output of the JFractalizer. It accepts the following options:
