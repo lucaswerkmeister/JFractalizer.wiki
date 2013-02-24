@@ -12,10 +12,10 @@ You can control the JFractalizer via the command line by giving it arguments. Th
 * <code>--input</code> controls the input to the JFractalizer. It accepts the following options:
 ** <code>file</code> specifies the fractXml file to read.
 ** <code>stdin</code> specifies that a fractXml stream shall be read from stdin.
-** <code>fractal</code> specifies the fully qualified name of the [[FractalProvider|Fractal Provider]] that should be used.
+** <code>fractal</code> specifies the fully qualified name of the [[Fractal]] that should be used.
 ** <code>palette</code> specifies the fully qualified name of the [[ColorPalette|Color Palette]] that should be used.
 ** Note that it is possible to combine all four of these options; in this case, the <code>fractal</code> and <code>palette</code> options override the ones in the file. This is useful if you only want to load a color palette from a file and specify the fractal explicitly, or vice versa.
-* <code>--fractArgs</code> gives arguments to the fractal. The accepted options depend on the Fractal Provider used.
+* <code>--fractArgs</code> gives arguments to the fractal. The accepted options depend on the Fractal used.
 * <code>--paletteArgs</code> gives arguments to the color palette. The accepted options depend on the Color Palette used.
 * <code>--film</code> controls the rendering of a film. It accepts the following option:
 ** <code>camera</code> specifies the fully qualified name of the [[Camera]] that should be used.
@@ -34,9 +34,9 @@ You can control the JFractalizer via the command line by giving it arguments. Th
 ==Example Command Lines==
  jfractalizer --ui show-gui=false --input file=mahMovie.fractXml --film zoom=5% --output format=raw-BGR stdout | x264 ...
 A command line similar to this might be used to render a movie from the command line.
- jfractalizer --input fractal=de.lucaswerkmeister.code.jfractalizer.defaultPlugin.cif.MandelbrotProvider palette=de.lucaswerkmeister.code.jfractalizer.defaultPlugin.palettes.NodePalette --fractArgs minImag=-1 maxImag=1 minReal=-1 maxReal=1 width=100 height=100 supersampling=10 depth=1000 --paletteArgs #000000-#0000FF:15 #0000FF-#FF00FF:5 #FF00FF-#FF0000:5 #FF00FF-#FF0000:15 --image --output format=JPG file=thumb.jpg
+ jfractalizer --input fractal=de.lucaswerkmeister.code.jfractalizer.defaultPlugin.cif.MandelbrotSet palette=de.lucaswerkmeister.code.jfractalizer.defaultPlugin.palettes.NodePalette --fractArgs minImag=-1 maxImag=1 minReal=-1 maxReal=1 width=100 height=100 supersampling=10 depth=1000 --paletteArgs #000000-#0000FF:15 #0000FF-#FF00FF:5 #FF00FF-#FF0000:5 #FF00FF-#FF0000:15 --image --output format=JPG file=thumb.jpg
 This command line constructs the fractal and color palette dynamically and renders them into an image.
- jfractalizer --ui show-gui=false --input file=palette.fractXml fractal=de.lucaswerkmeister.code.jfractalizer.defaultPlugin.cif.JuliaProvider --fractArgs minImag=0.5 maxImag=0.66 minReal=-0.45 maxReal=0.45 width=1600 height=900 supersampling=10 depth=1000 --image format=PNG --output file=background.png
+ jfractalizer --ui show-gui=false --input file=palette.fractXml fractal=de.lucaswerkmeister.code.jfractalizer.defaultPlugin.cif.JuliaSet --fractArgs minImag=0.5 maxImag=0.66 minReal=-0.45 maxReal=0.45 width=1600 height=900 supersampling=10 depth=1000 --image format=PNG --output file=background.png
 This command line takes a predefined color palette and applies it to a dynamically constructed fractal setup, rendering it into an image.
 ==Current implementation state==
 Everything is implemented, except for the "--film" realm, since I don't have a film feature yet. Coming soon to a codebase near you.
