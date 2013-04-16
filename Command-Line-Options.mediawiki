@@ -17,7 +17,7 @@ You can control the JFractalizer via the command line by giving it arguments. Th
 * <code>--paletteArgs</code> gives arguments to the color palette. The accepted options depend on the Color Palette used.
 * <code>--film</code> controls the rendering of a film. It accepts the following option:
 ** <code>camera</code> specifies the fully qualified name of the [[Camera]] that should be used.
-* <code>--camargs</code> gives arguments to the camera. The accepted options depend on the Camera used.
+* <code>--camArgs</code> gives arguments to the camera. The accepted options depend on the Camera used.
 * <code>--image</code> controls the rendering of an image. It currently accepts no options.
 * <code>--output</code> controls the output of the JFractalizer. It accepts the following options:
 ** <code>format</code> specifies the output format of each frame and each output in this realm. It can be one of the following:
