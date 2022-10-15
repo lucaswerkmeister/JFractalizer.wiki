@@ -5,8 +5,9 @@ You can control the JFractalizer via the command line by giving it arguments. Th
 <code>java -jar jfractalizer.jar</code> starts the JFractalizer. Additional parameters are grouped in ''realms'', which can take ''options'', which may have values.
 ==Realms and Options==
 <!--EDIT: And yet again, GitHub's MediaWiki rendering fails magnificently by completely derping up the tree structure.  To clarify: <code>--image</code> and <code>--output</code>, although being rendered on level 2, are realms, not options to the <code>--film</code> realm.-->
-* <code>--ui</code> controls the user interface. It accepts the following options:
-** <code>no-gui</code> specifies that no Graphical User Interface should be shown.
+* <code>--core</code> controls the JFractalizer core. It accepts the following options:
+** <code>no-gui</code> specifies that no Graphical User Interface should be shown. (The value is ignored; <code>no-gui=true</code> is recommended.)
+** <code>debug</code> specifies whether a debugging log should be enabled. (Its entries go nowhere, but it can be used during development by putting a breakpoint in <code>DebuggingLog.breakpoint</code>.)
 * <code>--input</code> controls the input to the JFractalizer. It accepts the following options:
 ** <code>file</code> specifies the fractXml file to read.
 ** <code>stdin</code> specifies that a fractXml stream shall be read from stdin.
@@ -28,11 +29,19 @@ You can control the JFractalizer via the command line by giving it arguments. Th
 ** <code>files</code> specifies the output files with a filename where <code>?</code> will be replaced by the number of the image. In the case of rendering a single image, that number will be 0.
 ** <code>stdout</code> specifies that everything is to be written to stdout. This will usually be used to pipe the output into an encoding program, in combination with the <code>format=raw</code> option. As when writing to a file, frames of a file are concatenated.
 ** It is possible to specify several of these options, in which case the output will be duplicated into the multiple destinations. If you want to send different formats to different outputs, split the output realm (<code>--output format=png files=watch?.png --output format=raw-YCbCr stdout</code>).
+* <code>--log</code> controls logging.
+** <code>stdout</code> sends logs to standard output.
+** <code>file</code> sends logs to the specified file.
+** <code>debug</code> enables the debug log and is equivalent to the option of the same name in the <code>--core</code> realm.
+** Some other options are interpreted by the logger:
+*** <code>show</code> and <code>hide</code> can be used to specify lists or ranges of log IDs to log (by default, all IDs are logged). I no longer remember the format, you’ll have to read the code yourself.
+*** <code>printTime</code>, <code>printVendor</code> and <code>printPlugin</code> control whether the timestamp, vendor, and/or plugin of each message should be included in the log; <code>printVendor</code> defaults to false, the others to true.
+** To have more than one log, split the log realm (e.g. <code>--log stdout --log file=jfractalizer.log</code>).
 
 ==Example Command Lines==
- jfractalizer --ui show-gui=false --input file=mahMovie.fractXml --film camera=de.lucaswerkmeister.jfractalizer.defaultPlugin.cameras.Steadicam --camArgs zoom=1.05 --output format=raw-BGR stdout | x264 ...
-A command line similar to this might be used to render a film from the command line. (Note that in this setup, the film will play backward (zooming out).
+ jfractalizer --core no-gui=true --input file=mahMovie.fractXml --film camera=de.lucaswerkmeister.jfractalizer.defaultPlugin.cameras.Steadicam --camArgs zoom=1.05 --output format=raw-BGR stdout | x264 ...
+A command line similar to this might be used to render a film from the command line. (Note that in this setup, the film will play backward (zooming out).)
  jfractalizer --input fractal=de.lucaswerkmeister.code.jfractalizer.defaultPlugin.cif.MandelbrotSet palette=de.lucaswerkmeister.code.jfractalizer.defaultPlugin.palettes.NodePalette --fractArgs minImag=-1 maxImag=1 minReal=-1 maxReal=1 width=100 height=100 supersampling=10 depth=1000 --paletteArgs #000000-#0000FF:15 #0000FF-#FF00FF:5 #FF00FF-#FF0000:5 #FF00FF-#FF0000:15 --image --output format=JPG file=thumb.jpg
 This command line constructs the fractal and color palette dynamically and renders them into an image.
- jfractalizer --ui show-gui=false --input file=palette.fractXml fractal=de.lucaswerkmeister.code.jfractalizer.defaultPlugin.cif.JuliaSet --fractArgs minImag=0.5 maxImag=0.66 minReal=-0.45 maxReal=0.45 width=1600 height=900 supersampling=10 depth=1000 --image format=PNG --output file=background.png
+ jfractalizer --core no-gui=true --input file=palette.fractXml fractal=de.lucaswerkmeister.code.jfractalizer.defaultPlugin.cif.JuliaSet --fractArgs minImag=0.5 maxImag=0.66 minReal=-0.45 maxReal=0.45 width=1600 height=900 supersampling=10 depth=1000 --image format=PNG --output file=background.png
 This command line takes a predefined color palette and applies it to a dynamically constructed fractal setup, rendering it into an image.
